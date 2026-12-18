@@ -1,0 +1,13 @@
+$ docker start fso-ubuntu
+fso-ubuntu
+
+$ docker exec fso-ubuntu bash -c apt-get update -qq && apt-get install -y -qq nano 2>&1 | tail -3
+update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) doesn't exist
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) doesn't exist
+
+$ docker exec fso-ubuntu bash -c echo "console.log('Hello World')" >> /usr/src/app/index.js
+
+$ docker exec fso-ubuntu cat /usr/src/app/index.js
+console.log('Hello World')
+

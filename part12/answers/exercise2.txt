@@ -1,0 +1,14 @@
+$ docker run -d -t --name fso-ubuntu ubuntu:24.04 bash
+71d2585954e860a11273c091ec9c3b15e9817a4eaf59b3a893427d9b2b57dfb1
+
+$ docker exec fso-ubuntu mkdir -p /usr/src/app
+
+$ docker exec fso-ubuntu touch /usr/src/app/index.js
+
+$ docker exec fso-ubuntu ls -l /usr/src/app
+total 0
+-rw-r--r-- 1 root root 0 Dec 18 22:08 index.js
+
+$ docker stop -t 1 fso-ubuntu
+fso-ubuntu
+

@@ -1,0 +1,55 @@
+$ docker compose -f docker-compose.dev.yml ps --format {{.Name}} {{.Status}}
+todo-backend-mongo-1 Up 2 seconds
+todo-backend-redis-1 Up 2 seconds
+todo-backend-server-1 Up 2 seconds
+
+$ docker exec todo-backend-mongo-1 mongosh -u root -p example --quiet --eval show dbs
+admin         100.00 KiB
+config         12.00 KiB
+local          40.00 KiB
+the_database   40.00 KiB
+
+$ docker exec todo-backend-mongo-1 mongosh -u root -p example --authenticationDatabase admin the_database --quiet --eval show collections
+todos
+
+$ docker exec todo-backend-mongo-1 mongosh -u root -p example --authenticationDatabase admin the_database --quiet --eval db.todos.find({})
+[
+  {
+    _id: ObjectId('6b25af07b557a837a72cb053'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b25af07b557a837a72cb054'),
+    text: 'Learn about containers',
+    done: false
+  }
+]
+
+$ docker exec todo-backend-mongo-1 mongosh -u root -p example --authenticationDatabase admin the_database --quiet --eval db.todos.insertOne({ text: 'Increase the number of tools in my tool belt', done: false })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b25af0a16c335d54a0cd900')
+}
+
+$ docker exec todo-backend-mongo-1 mongosh -u root -p example --authenticationDatabase admin the_database --quiet --eval db.todos.find({})
+[
+  {
+    _id: ObjectId('6b25af07b557a837a72cb053'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b25af07b557a837a72cb054'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b25af0a16c335d54a0cd900'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
+
+$ curl -s localhost:3000/todos
+[{"_id":"6b25af07b557a837a72cb053","text":"Write code","done":true},{"_id":"6b25af07b557a837a72cb054","text":"Learn about containers","done":false},{"_id":"6b25af0a16c335d54a0cd900","text":"Increase the number of tools in my tool belt","done":false}]

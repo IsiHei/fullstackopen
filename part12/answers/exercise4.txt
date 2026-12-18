@@ -1,0 +1,16 @@
+$ docker exec fso-ubuntu bash -c apt-get install -y -qq curl 2>&1 | tail -2
+Setting up curl (8.5.0-2ubuntu10.17) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+
+$ docker exec fso-ubuntu bash -c curl -sL https://deb.nodesource.com/setup_24.x | bash 2>&1 | tail -3
+[38;5;79m2026-12-18 22:08:57 - You can use N|solid Runtime as a node.js alternative[0m
+[1;32m2026-12-18 22:08:57 - To install N|solid Runtime, run: apt install nsolid -y 
+[0m
+
+$ docker exec fso-ubuntu bash -c apt-get install -y -qq nodejs 2>&1 | tail -2
+Setting up nodejs (24.24.0-1nodesource1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+
+$ docker exec fso-ubuntu node /usr/src/app/index.js
+Hello World
+

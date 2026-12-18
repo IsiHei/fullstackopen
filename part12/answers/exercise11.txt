@@ -1,0 +1,24 @@
+$ docker exec todo-backend-redis-1 redis-cli KEYS *
+added_todos
+
+$ docker exec todo-backend-redis-1 redis-cli GET added_todos
+1
+
+$ docker exec todo-backend-redis-1 redis-cli SET added_todos 9001
+OK
+
+$ curl -s localhost:3000/statistics
+{"added_todos":9001}
+$ curl -s -X POST -H Content-Type: application/json -d {"text":"Learn redis-cli"} localhost:3000/todos
+{"text":"Learn redis-cli","done":false,"_id":"6b25af0aad7fcd1aeae2bd65","__v":0}
+$ docker exec todo-backend-redis-1 redis-cli GET added_todos
+9002
+
+$ docker exec todo-backend-redis-1 redis-cli DEL added_todos
+1
+
+$ curl -s -X POST -H Content-Type: application/json -d {"text":"Learn redis-cli"} localhost:3000/todos
+{"text":"Learn redis-cli","done":false,"_id":"6b25af0bad7fcd1aeae2bd67","__v":0}
+$ docker exec todo-backend-redis-1 redis-cli GET added_todos
+1
+

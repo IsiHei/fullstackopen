@@ -1,0 +1,30 @@
+services:
+  app:
+    image: bloglist-front
+    build: ./frontend
+  server:
+    image: bloglist-back
+    build: ./backend
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/bloglist
+      - PORT=3001
+      # give the secret in the .env file
+      - SECRET=${SECRET}
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo_data:/data/db
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    depends_on:
+      - app
+      - server
+
+volumes:
+  mongo_data:
